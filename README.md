@@ -1,7 +1,7 @@
 # Age and Date Calculator
 
 ## Live Demo
-- Netlify: (add link)
+- Netlify: - Netlify: https://age-date-calculator-ashifa.netlify.app
 - Vercel: (add link)
 
 ## Team
