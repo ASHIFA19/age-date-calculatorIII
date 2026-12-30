@@ -1,0 +1,97 @@
+/* Desk calendar theme: mobile-first */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;600;700&display=swap');
+
+:root {
+    --bg: #f4f1fc;
+    --card: #ffffff;
+    --text: #221a42;
+    --muted: #57507a;
+    --line: #d9d1f1;
+    --accent: #5b3cc4;
+    --on-accent: #ffffff;
+    --sun: #ffc857;
+    --danger: #b3261e;
+    --radius: 14px;
+    --space: 20px;
+    --display: 'Bricolage Grotesque', sans-serif;
+}
+:root[data-theme="dark"] {
+    --bg: #14102a;
+    --card: #211b40;
+    --text: #efecfb;
+    --muted: #b8b0dc;
+    --line: #3d3468;
+    --accent: #b7a2ff;
+    --on-accent: #1a0f45;
+    --danger: #ff8a80;
+    color-scheme: dark;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+.container { width: 92%; max-width: 680px; margin: auto; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; }
+
+/* Header: the calendar binding */
+.header { background: #5b3cc4; color: #ffffff; padding: var(--space) 0 56px; border-bottom: 8px solid var(--sun); }
+.header h1 { font-size: 2rem; font-weight: 800; }
+.header h1 span { margin: 0 6px; }
+.theme-btn { display: block; margin: 0 0 var(--space) auto; padding: 8px 14px; border: 1px solid #ffffff; border-radius: 99px; background: none; color: #ffffff; font: inherit; cursor: pointer; }
+
+/* Tabs */
+.tabs { display: flex; gap: 8px; margin-top: -30px; margin-bottom: 32px; }
+.tab-btn { flex: 1; padding: 14px 8px; border: 2px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--text); font: 700 0.95rem 'DM Sans', sans-serif; cursor: pointer; }
+.tab-btn.active { background: var(--sun); border-color: var(--sun); color: #221a42; }
+
+/* Cards and forms */
+.calculator-section { margin-bottom: 44px; }
+.section-heading { margin-bottom: 14px; }
+.section-heading p { color: var(--muted); }
+.input-card, .difference-result, .birthday-card, .facts-card, .stat-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space); }
+.input-card label { display: block; font-weight: 600; margin-bottom: 6px; }
+.input-card input[type="date"], .input-card input[type="text"] { width: 100%; padding: 13px; margin-bottom: 16px; border: 2px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); font: inherit; }
+.primary-btn, .secondary-btn { width: 100%; padding: 14px; border: 2px solid var(--accent); border-radius: 10px; font: 700 1rem 'DM Sans', sans-serif; cursor: pointer; }
+.primary-btn { background: var(--accent); color: var(--on-accent); }
+.secondary-btn { background: none; color: var(--accent); margin-top: 12px; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.error-message { color: var(--danger); margin-top: 10px; }
+
+/* Signature: age shown as tear-off calendar leaves */
+.result-section { margin-top: 28px; }
+.hero-result { text-align: center; }
+.age-values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+.age-values div { background: var(--card); border: 1px solid var(--line); border-top: 22px solid var(--accent); border-radius: var(--radius); padding: 12px 4px; box-shadow: 0 5px 0 var(--line); }
+.age-values span { font: 800 2.8rem var(--display); }
+.age-values p { color: var(--muted); }
+
+.stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 24px 0 14px; }
+.stat-card h3 { font: 600 0.85rem 'DM Sans', sans-serif; color: var(--muted); }
+.stat-card p { font: 800 1.4rem var(--display); overflow-wrap: anywhere; }
+.birthday-card, .facts-card { margin-top: 14px; }
+.birthday-card { border-left: 8px solid var(--sun); }
+#birthdayCountdown { font: 800 1.8rem var(--display); color: var(--accent); }
+
+/* Date difference */
+.options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.options label { display: flex; gap: 8px; margin: 0; }
+.difference-result { margin-top: 20px; }
+.result-table { display: grid; gap: 8px; margin-top: 12px; }
+.result-table div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--line); padding: 8px 0; }
+
+/* Saved birthdays */
+.birthday-list { list-style: none; }
+.birthday-list li { display: flex; justify-content: space-between; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.birthday-list button { border: none; background: none; color: var(--danger); font: inherit; cursor: pointer; }
+
+.footer { text-align: center; padding: 24px; color: var(--muted); border-top: 1px solid var(--line); }
+[hidden] { display: none !important; }
+
+/* Background: tree-style age rings in two corners over calendar dots */
+body {
+    min-height: 100vh;
+    background-image:
+        repeating-radial-gradient(circle at 100% 30%, transparent 0 38px, rgba(91, 60, 196, 0.13) 38px 40px),
+        repeating-radial-gradient(circle at 0% 90%, transparent 0 30px, rgba(255, 200, 87, 0.22) 30px 32px),
+        radial-gradient(var(--line) 1.5px, transparent 1.5px);
+    background-size: auto, auto, 24px 24px;
+    background-attachment: fixed;
+}
